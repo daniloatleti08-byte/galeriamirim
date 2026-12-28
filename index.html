@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria Mirim · 120 quadros famosos para colorir pelas letras</title>
+<meta name="description" content="120 quadros famosos para imprimir e colorir pelas letras, para crianças de 4 a 10 anos.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- base ---------- */
+:root {
+  --uva: #4a2171;
+  --uva-noite: #2b1b3d;
+  --agua: #0f7f82;
+  --agua-clara: #e3f5f4;
+  --pitanga: #c92c62;
+  --tangerina: #ff8a1f;
+  --tangerina-sombra: #c9600a;
+  --pessego: #ffe9d6;
+  --lilas: #f4edfb;
+  --linha: #e2d5ef;
+  --texto-suave: #64586f;
+  --titulo: "Fredoka", sans-serif;
+  --raio: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  background: #e9dff4;
+  color: var(--uva-noite);
+  font: 500 16px/1.5 "Nunito", sans-serif;
+  text-align: center;
+}
+main, .rodape { max-width: 520px; margin-inline: auto; }
+main { background: #fff; overflow: clip; }
+img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.15; color: var(--uva); }
+h1, h2, h3 { text-wrap: balance; }
+p, small { text-wrap: pretty; }
+h2 { font-size: clamp(24px, 7vw, 30px); }
+mark { background: linear-gradient(transparent 62%, #ffd9b3 62%); color: inherit; }
+del { color: #857a90; }
+.bloco { padding: 40px 20px; display: grid; gap: 18px; }
+.bloco > * { min-width: 0; }
+.bloco--lilas { background: var(--lilas); }
+.bloco--pessego { background: var(--pessego); }
+.apoio { color: var(--texto-suave); }
+.nota { font-size: 12.5px; color: var(--texto-suave); }
+.acao {
+  display: block; width: 100%; border: 0; border-radius: 16px; padding: 16px 8px; cursor: pointer;
+  background: var(--tangerina); color: var(--uva-noite); box-shadow: 0 5px 0 var(--tangerina-sombra);
+  font: 700 clamp(15px, 4.6vw, 19px)/1.2 var(--titulo); text-align: center; text-decoration: none;
+}
+.acao:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tangerina-sombra); }
+.acao--contorno { background: #fff; color: var(--uva); box-shadow: inset 0 0 0 2px var(--uva); }
+:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; }
+time { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+/* ---------- abertura ---------- */
+.prazo { background: var(--agua); color: #fff; text-align: center; font-weight: 700; font-size: 14px; padding: 8px; }
+.abertura { padding: 14px 20px 34px; display: grid; gap: 16px; background: linear-gradient(var(--lilas), #fff 60%); }
+.marca { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 23px var(--titulo); color: var(--uva); }
+.marca span { color: var(--pitanga); }
+.abertura h1 { font-size: clamp(25px, 7.4vw, 32px); }
+.abertura > img { border-radius: var(--raio); }
+.etiqueta-preco { display: grid; justify-items: center; gap: 4px; }
+.etiqueta-preco strong { font: 700 46px/1 var(--titulo); color: var(--agua); }
+.etiqueta-preco small { font-size: 13.5px; line-height: 1.35; color: var(--texto-suave); }
+.garantias { display: grid; gap: 6px; font-weight: 700; }
+.garantias li::before { content: "✓"; display: inline-block; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: var(--agua); color: #fff; font-size: 12px; line-height: 20px; vertical-align: 1px; }
+.centro { text-align: center; }
+.elo { color: var(--uva); font-weight: 800; }
+
+.vantagens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vantagens li { display: grid; align-content: start; gap: 6px; padding: 16px 10px; border-radius: 16px; background: var(--lilas); }
+.vantagens li:nth-child(4n + 2), .vantagens li:nth-child(4n + 3) { background: var(--agua-clara); }
+.vantagens .emoji { font-size: 32px; line-height: 1.2; }
+.vantagens h3 { font-size: 18px; }
+.vantagens p { font-size: 14.5px; line-height: 1.35; color: var(--texto-suave); }
+
+/* ---------- faixas que deslizam com o dedo ---------- */
+.fileira { --pagina: min(100vw, 520px); --item: calc(var(--pagina) * .8); }
+.fileira { display: flex; gap: 12px; margin-inline: -20px; padding: 4px calc((var(--pagina) - var(--item)) / 2) 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c3addb transparent; }
+.fileira > * { flex: 0 0 auto; scroll-snap-align: center; }
+.folha { padding: 0; border: 1px solid var(--linha); border-radius: 12px; background: #fff; overflow: hidden; width: var(--item); cursor: zoom-in; font: 700 14px "Nunito", sans-serif; color: var(--uva); }
+.folha span { display: block; padding: 8px; }
+
+/* ---------- caminho ---------- */
+.caminho { counter-reset: etapa; display: grid; }
+.caminho li { counter-increment: etapa; display: grid; justify-items: center; gap: 4px; }
+.caminho li::before { content: counter(etapa); width: 46px; height: 46px; margin-bottom: 4px; border-radius: 50%; background: var(--pitanga); color: #fff; font: 700 22px/46px var(--titulo); }
+.caminho li:not(:last-child)::after { content: ""; height: 26px; margin-block: 8px; border-left: 3px dotted #e3a5bb; }
+.caminho h3 { font-size: 20px; }
+
+/* ---------- pintura ao arrastar ---------- */
+.cavalete { background: #fff; border-radius: var(--raio); padding: 14px; display: grid; gap: 12px; box-shadow: 0 10px 28px rgb(74 33 113 / .14); }
+.tela { --corte: 50%; position: relative; aspect-ratio: 3 / 4; width: min(100%, 360px); margin-inline: auto; }
+.tela img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tela .pronta { clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.tela::after { content: "↔"; position: absolute; top: 50%; left: var(--corte); translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--tangerina); border: 3px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); font: 700 20px/38px var(--titulo); text-align: center; pointer-events: none; }
+.tela input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.tela:has(input:focus-visible) { outline: 3px solid var(--agua); outline-offset: 4px; border-radius: 12px; }
+.miniaturas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.miniaturas button { padding: 4px; border: 2px solid transparent; border-radius: 12px; background: var(--lilas); cursor: pointer; }
+.miniaturas button[aria-pressed="true"] { border-color: var(--pitanga); }
+
+/* ---------- colagem ---------- */
+.colagem { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.colagem img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; }
+.colagem img:last-child { object-position: 70% 50%; }
+.pontos { display: grid; gap: 10px; font-weight: 700; }
+.pontos li { background: #fff; border-radius: 14px; padding: 12px 14px; }
+
+/* ---------- presentes ---------- */
+.presentes { display: grid; gap: 14px; }
+.presentes li { display: grid; grid-template-columns: 50% 1fr; align-items: center; border-radius: var(--raio); overflow: hidden; background: var(--fundo); box-shadow: 0 4px 16px rgb(74 33 113 / .12); }
+.presentes li:nth-child(even) img { order: 2; }
+.presentes img { width: 100%; aspect-ratio: 5 / 4; }
+.presentes div { padding: 14px 12px; background: #fff; height: 100%; align-content: center; }
+.presentes h3 { font-size: 18px; margin-block: 2px 4px; }
+.presentes p { font-size: 14px; line-height: 1.35; }
+.ordem { font-weight: 800; font-size: 12.5px; color: var(--pitanga); }
+.gratis { font-weight: 800; color: var(--agua); }
+.soma { border-radius: 16px; background: var(--uva); color: #fff; padding: 14px; text-align: center; font-weight: 700; }
+.soma del { color: #d8c5ec; }
+
+/* ---------- pacotes ---------- */
+.pacote { background: #fff; border-radius: var(--raio); padding: 20px; display: grid; gap: 14px; }
+.pacote > * { min-width: 0; }
+.pacote h3 { font-size: 26px; }
+.pacote--simples { border: 1px solid var(--linha); }
+.pacote--cheio { border: 4px solid var(--uva); position: relative; padding-top: 30px; }
+.fita { position: absolute; top: -16px; left: 50%; translate: -50%; white-space: nowrap; background: var(--pitanga); color: #fff; border-radius: 8px; padding: 5px 12px; font-weight: 800; font-size: 13px; }
+.lista-certa li { padding: 5px 0; border-bottom: 1px dashed var(--linha); }
+.lista-certa li::before { content: "✓ "; color: var(--agua); font-weight: 800; }
+.valor { font: 700 50px/1 var(--titulo); color: var(--agua); }
+.valor small { display: block; font: 700 14px/1.6 "Nunito", sans-serif; color: var(--texto-suave); }
+.pacote--cheio > img { border-radius: 14px; }
+.sala { background: var(--agua-clara); border-radius: 16px; padding: 14px; display: grid; gap: 12px; }
+.sala h4 { margin: 0; font: 700 20px var(--titulo); color: var(--agua); }
+.sala li { background: #fff; border-radius: 14px; overflow: hidden; }
+.sala li div { padding: 10px 8px 12px; }
+.sala ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sala li img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.sala li p { font-size: 13.5px; line-height: 1.35; }
+.sala li strong { display: block; font: 700 16px/1.2 var(--titulo); color: var(--uva); margin-bottom: 4px; }
+
+/* ---------- cenas ---------- */
+.cena { width: var(--item); border-radius: var(--raio); overflow: hidden; background: var(--uva); color: #fff; }
+.cena img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cena figcaption { padding: 14px 16px 18px; font-size: 14.5px; line-height: 1.4; }
+.cena strong { display: block; font: 700 19px var(--titulo); color: #ffc48f; }
+
+/* ---------- relatos ---------- */
+.relato { background: var(--lilas); border-radius: var(--raio); padding: 16px; display: grid; gap: 12px; }
+.relato blockquote { margin: 0; font: 700 19px/1.3 var(--titulo); color: var(--uva); }
+.relato video, .relato img { width: 100%; border-radius: 14px; }
+
+/* ---------- dúvidas ---------- */
+.duvidas details { border-bottom: 2px solid var(--linha); }
+.duvidas summary { position: relative; padding: 14px 30px; cursor: pointer; list-style: none; font: 700 17px/1.3 var(--titulo); color: var(--uva); }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: "+"; color: var(--pitanga); font-size: 24px; line-height: 1; position: absolute; right: 2px; top: 50%; translate: 0 -50%; }
+.duvidas details[open] summary::after { content: "–"; }
+.duvidas p { padding-bottom: 16px; }
+
+.rodape { background: var(--uva-noite); color: #d9cde4; font-size: 12.5px; padding: 26px 20px 120px; display: grid; gap: 10px; }
+
+/* ---------- barra de compra ---------- */
+.compra { position: fixed; inset: auto 0 0; z-index: 5; margin-inline: auto; max-width: 520px; padding: 9px 14px 12px; background: #fff; border-top: 3px solid var(--tangerina); box-shadow: 0 -6px 20px rgb(43 27 61 / .18); display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; transition: translate .3s, visibility .3s; }
+.compra.guardada { translate: 0 110%; visibility: hidden; }
+.compra p { text-align: center; font-size: 12px; line-height: 1.25; color: var(--texto-suave); }
+.compra p strong { display: block; font: 700 21px/1.1 var(--titulo); color: var(--agua); white-space: nowrap; }
+.compra .acao { font: 800 clamp(12px, 3.7vw, 16px)/1.2 "Nunito", sans-serif; padding: 14px 4px; white-space: nowrap; box-shadow: none; }
+.descer { position: fixed; bottom: 20px; left: 50%; translate: -50%; z-index: 4; border: 0; border-radius: 12px; padding: 11px 16px; background: var(--uva); color: #fff; font: 700 14.5px "Nunito", sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / .3); cursor: pointer; }
+
+/* ---------- janelas ---------- */
+dialog { border: 0; padding: 0; color: inherit; }
+dialog::backdrop { background: rgb(32 18 46 / .86); }
+.lupa { background: none; width: 100%; max-width: 1100px; max-height: none; text-align: center; color: #fff; }
+.lupa div { overflow-x: auto; }
+.lupa img { margin-inline: auto; border-radius: 8px; }
+.lupa p { padding: 10px; font-weight: 700; }
+.lupa .acao { width: auto; display: inline-block; padding-inline: 28px; }
+@media (orientation: portrait) { .lupa img { max-width: none; height: min(62dvh, 130vw); width: auto; } }
+.sorteio { width: min(400px, calc(100% - 28px)); border-radius: 26px; background: #fff; padding: 22px 18px; text-align: center; }
+.sorteio > div { display: grid; gap: 12px; justify-items: center; }
+.sorteio h3 { font-size: 24px; }
+.sair { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--lilas); color: var(--uva); font-size: 17px; cursor: pointer; }
+.selo { background: var(--agua-clara); color: var(--agua); border-radius: 8px; padding: 4px 12px; font-weight: 800; font-size: 13px; }
+.roda { position: relative; width: min(270px, 76vw); aspect-ratio: 1; margin-top: 12px; }
+.roda::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -12px; translate: -50%; border: 14px solid transparent; border-top: 26px solid var(--uva-noite); border-bottom: 0; }
+.disco { position: absolute; inset: 0; border-radius: 50%; border: 6px solid var(--uva-noite); background: conic-gradient(#ffb067 0 60deg, #4a2171 0 120deg, #c92c62 0 180deg, #f4edfb 0 240deg, #0f7f82 0 300deg, #7a4bab 0); transition: rotate 4s cubic-bezier(.12, .7, .1, 1); }
+.disco span { position: absolute; left: 50%; top: 50%; width: 86px; margin-left: -43px; height: 46%; transform-origin: 50% 0; transform: rotate(calc(var(--i) * 60deg + 210deg)); display: flex; align-items: flex-end; justify-content: center; }
+.disco b { transform: rotate(180deg); padding-top: 8px; font: 800 13px/1.15 "Nunito", sans-serif; color: #fff; }
+.disco span:nth-child(3n + 1) b { color: var(--uva-noite); }
+.eixo { position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 6px solid var(--uva-noite); }
+.recusa { font-size: 13.5px; color: var(--texto-suave); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { img { visibility: hidden; } }
+</style>
+<!-- Pixel da Meta -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(() => {
+  let visitante;
+  try {
+    visitante = localStorage.getItem('gm_xid') || crypto.randomUUID().replaceAll('-', '').slice(0, 20);
+    localStorage.setItem('gm_xid', visitante);
+  } catch { /* navegador sem armazenamento */ }
+  fbq('init', '1838795117161838', visitante ? { external_id: visitante } : {});
+  fbq('track', 'PageView');
+})();
+</script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1838795117161838&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+
+<main>
+  <p class="prazo">⏳ Este preço vale por mais <time data-prazo>--:--:--</time></p>
+
+  <header class="abertura">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 3 12 14h24z" fill="none" stroke="#e07b2a" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="13" width="40" height="32" rx="7" fill="#4a2171"/><rect x="10" y="19" width="28" height="20" rx="3" fill="#fff"/><circle cx="19" cy="26" r="2.4" fill="#0f7f82"/><circle cx="29" cy="26" r="2.4" fill="#0f7f82"/><path d="M17 31q7 6 14 0" fill="none" stroke="#d6336c" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>Galeria <span>Mirim</span></div>
+    </div>
+    <img src="img/capa.jpg" width="1254" height="1254" alt="Capa da Galeria Mirim: 120 quadros famosos para pintar seguindo as letras">
+    <h1>120 quadros famosos para imprimir e colorir</h1>
+    <p class="apoio">A criança segue as letras, pinta o quadro e aprende quem o criou.</p>
+    <div class="etiqueta-preco">
+      <strong>R$ 37,00</strong>
+      <small>De <del>R$ 97</del>. Pacotes a partir deste valor</small>
+      <small>Você paga uma vez só</small>
+    </div>
+    <a class="acao" href="#pacotes" id="acao-topo">Quero os 120 quadros + 7 bônus 👉</a>
+    <ul class="garantias">
+      <li>Você recebe por e-mail na mesma hora</li>
+      <li>Pode imprimir de novo sempre que quiser</li>
+      <li>Feito para quem tem de 4 a 10 anos</li>
+    </ul>
+    <p class="centro"><a class="elo" href="#folhas">👀 Dar uma espiada nas páginas</a></p>
+    <p class="nota centro">🔒 Compra protegida · 7 dias para pedir reembolso</p>
+    <ul class="vantagens">
+      <li><span class="emoji">🖨️</span><div><h3>É só imprimir</h3><p>O PDF chega na hora e serve para sempre.</p></div></li>
+      <li><span class="emoji">🖍️</span><div><h3>Letra vira cor</h3><p>Cada letra tem a sua cor na legenda. É só achar e pintar.</p></div></li>
+      <li><span class="emoji">🧑‍🎨</span><div><h3>Conheça quem pintou</h3><p>A obra real, o rosto do artista e 3 fatos curiosos.</p></div></li>
+      <li><span class="emoji">🌎</span><div><h3>Do Brasil e de fora</h3><p>De Almeida Júnior a Van Gogh, passando por Hokusai e Leonardo.</p></div></li>
+    </ul>
+  </header>
+
+  <section class="bloco bloco--lilas" id="folhas">
+    <h2>Espie o que tem dentro</h2>
+    <p class="apoio">Cada desenho vem acompanhado da obra real, da legenda de cores e de um pouco da sua história. Clique na página para ampliar.</p>
+    <div class="fileira" id="fileira-folhas">
+      <button class="folha" type="button" data-ampliar="img/ficha-noite-grande.jpg"><img src="img/ficha-noite.jpg" width="800" height="566" loading="lazy" alt=""><span>A Noite Estrelada</span></button>
+      <button class="folha" type="button" data-ampliar="img/ficha-onda-grande.jpg"><img src="img/ficha-onda.jpg" width="800" height="566" loading="lazy" alt=""><span>A Grande Onda</span></button>
+      <button class="folha" type="button" data-ampliar="img/ficha-girassois-grande.jpg"><img src="img/ficha-girassois.jpg" width="800" height="566" loading="lazy" alt=""><span>Os Girassóis</span></button>
+      <button class="folha" type="button" data-ampliar="img/ficha-mona-grande.jpg"><img src="img/ficha-mona.jpg" width="800" height="566" loading="lazy" alt=""><span>Mona Lisa</span></button>
+    </div>
+  </section>
+
+  <!-- RELATOS: preencha com depoimentos reais e apague a palavra "hidden". Para ver o espaço antes disso, abra a página com ?previa=1 -->
+
+  <section class="bloco">
+    <h2>Do pedido à pintura em <mark>3 passos</mark></h2>
+    <ol class="caminho">
+      <li><h3>Faça o seu pedido</h3><p>Pix ou cartão, uma cobrança só e 7 dias para desistir.</p></li>
+      <li><h3>Abra o seu e-mail</h3><p>O link para baixar tudo o que vem no seu pacote já vai estar lá.</p></li>
+      <li><h3>Imprima e entregue os lápis</h3><p>Na sua impressora ou na gráfica do bairro. Daí é só seguir a legenda de cores.</p></li>
+    </ol>
+  </section>
+
+  <section class="bloco bloco--pessego">
+    <h2>Arraste e veja o desenho ganhar cor</h2>
+    <div class="cavalete">
+      <div class="tela" id="tela">
+        <img class="linhas" src="img/obra-noite-desenho.webp" alt="A Noite Estrelada para colorir">
+        <img class="pronta" src="img/obra-noite-colorida.webp" alt="A Noite Estrelada pintada">
+        <input type="range" min="0" max="100" value="50" aria-label="Quanto do quadro está pintado">
+      </div>
+      <p class="centro"><strong id="nome-obra">A Noite Estrelada</strong><br><span class="apoio" id="autor-obra">Vincent van Gogh</span></p>
+      <div class="miniaturas">
+        <button type="button" data-obra="noite" data-autor="Vincent van Gogh" aria-pressed="true"><img src="img/obra-noite-colorida.webp" loading="lazy" alt="A Noite Estrelada"></button>
+        <button type="button" data-obra="onda" data-autor="Katsushika Hokusai" aria-pressed="false"><img src="img/obra-onda-colorida.webp" loading="lazy" alt="A Grande Onda"></button>
+        <button type="button" data-obra="girassois" data-tipo="svg" data-autor="Vincent van Gogh" aria-pressed="false"><img src="img/obra-girassois-colorida.svg" loading="lazy" alt="Os Girassóis"></button>
+        <button type="button" data-obra="mona" data-autor="Leonardo da Vinci" aria-pressed="false"><img src="img/obra-mona-colorida.webp" loading="lazy" alt="Mona Lisa"></button>
+      </div>
+    </div>
+    <a class="acao" href="#pacotes">Quero os 120 quadros 👉</a>
+  </section>
+
+  <section class="bloco">
+    <h2>Arte de museu na mesa de casa, mesmo para <mark>quem não sabe desenhar</mark></h2>
+    <div class="colagem">
+      <img src="img/descubra-1.jpg" loading="lazy" alt="Criança mostrando um vaso de girassóis pintado">
+      <img src="img/pintada-noite.jpg" loading="lazy" alt="A Noite Estrelada pintada com lápis de cor">
+      <img src="img/pintada-mona.jpg" loading="lazy" alt="Mona Lisa pintada com lápis de cor">
+      <img src="img/descubra-2.jpg" loading="lazy" alt="Criança mostrando Independência ou Morte pintada">
+    </div>
+    <p class="nota">Fotos e pinturas ilustrativas</p>
+  </section>
+
+  <section class="bloco bloco--lilas">
+    <h2>Toda tarde, um quadro novo!</h2>
+    <img src="img/poster-galeria-mirim.jpg" width="1080" height="1080" loading="lazy" alt="Desenhos da Galeria Mirim meio pintados" style="border-radius:20px">
+    <p>São 120 quadros de grandes nomes da pintura, brasileiros e estrangeiros, prontos para ganhar as cores do seu filho.</p>
+    <p>Em cada folha ele encontra o desenho com uma letra em cada parte, a pintura original, o rosto de quem a fez e três curiosidades. Quando vê, já aprendeu.</p>
+    <ul class="pontos">
+      <li>🎨 Legenda de cores em todas as páginas</li>
+      <li>💬 Textos rápidos para vocês lerem juntos</li>
+      <li>📄 Uma folha A4 no lugar do celular</li>
+    </ul>
+  </section>
+
+  <section class="bloco">
+    <h2>Leve junto <mark>7 presentes</mark></h2>
+    <p class="apoio">Inclusos na Galeria Completa</p>
+    <ol class="presentes">
+      <li style="--fundo:#ffe3cf"><img src="img/brinde-exposicao.jpg" loading="lazy" alt="Livreto Hoje Tem Exposição!, com varal de desenhos na capa"><div><span class="ordem">Bônus 1</span><h3>Hoje Tem Exposição!</h3><p>Tudo para abrir uma mostra na sala, do ingresso ao diploma</p><del>R$ 27</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#cdeeed"><img src="img/brinde-lupa.jpg" loading="lazy" alt="Livreto Olho de Lupa, com uma lupa sobre um quadro"><div><span class="ordem">Bônus 2</span><h3>Olho de Lupa</h3><p>30 desafios para achar o que quase ninguém nota nos quadros</p><del>R$ 37</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#ffeab5"><img src="img/brinde-monta.jpg" loading="lazy" alt="Livreto Monta-Quadro, com um quebra-cabeça na capa"><div><span class="ordem">Bônus 3</span><h3>Monta-Quadro</h3><p>10 pinturas em peças para recortar e encaixar</p><del>R$ 27</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#dfe4ff"><img src="img/brinde-semana.jpg" loading="lazy" alt="Livreto Semana do Pincel, com pincéis e uma trilha de 7 dias"><div><span class="ordem">Bônus 4</span><h3>Semana do Pincel</h3><p>Uma trilha de 7 dias, com um quadro e um desafio em cada um</p><del>R$ 37</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#ffd9e6"><img src="img/brinde-premio.jpg" loading="lazy" alt="Livreto Prêmio Mão na Tinta, com medalhas de papel"><div><span class="ordem">Bônus 5</span><h3>Prêmio Mão na Tinta</h3><p>10 medalhas de papel para comemorar cada avanço</p><del>R$ 19</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#d5efe0"><img src="img/brinde-calendario.jpg" loading="lazy" alt="Livreto Calendário dos Pintores, com um calendário"><div><span class="ordem">Bônus 6</span><h3>Calendário dos Pintores</h3><p>O ano todo organizado, com um pintor para cada semana</p><del>R$ 27</del> <span class="gratis">Grátis</span></div></li>
+      <li style="--fundo:#e4d6fb"><img src="img/brinde-chapeu.jpg" loading="lazy" alt="Livreto Chapéu de Ateliê, com um chapéu de papel"><div><span class="ordem">Bônus 7</span><h3>Chapéu de Ateliê</h3><p>Molde pronto: corta, cola e já pode pintar de chapéu</p><del>R$ 19</del> <span class="gratis">Grátis</span></div></li>
+    </ol>
+    <p class="soma">Somando os 7: <del>R$ 193</del><br>sem custo na Galeria Completa</p>
+  </section>
+
+  <section class="bloco bloco--pessego" id="pacotes">
+    <h2>A galeria inteira na sua casa, <mark>pagando uma vez só</mark></h2>
+    <p class="apoio">Compare os dois pacotes e escolha o seu.</p>
+
+    <article class="pacote pacote--simples">
+      <h3>Pacote Básico</h3>
+      <ul class="lista-certa"><li>Os 120 quadros com letras para colorir</li><li>Curiosidades de todas as obras</li><li>Imprima sem limite</li><li>7 dias para pedir reembolso</li></ul>
+      <p class="valor">R$ 37<small>Não inclui os 7 bônus · cobrança única</small></p>
+      <button type="button" class="acao acao--contorno" id="abrir-sorteio">Ficar com o Básico</button>
+    </article>
+
+    <article class="pacote pacote--cheio" id="completa">
+      <span class="fita">⭐ Melhor custo-benefício</span>
+      <h3>Galeria Completa</h3>
+      <p>120 quadros para colorir pelas letras <strong>+ os 7 presentes</strong>, liberados na hora, direto no seu e-mail.</p>
+      <img src="img/capa.jpg" width="1254" height="1254" loading="lazy" alt="Galeria Completa com os 7 bônus">
+      <div class="sala">
+        <div><h4>🗝️ Sala Secreta da Galeria</h4><small>Só entra quem escolhe a Galeria Completa</small></div>
+        <ul>
+          <li><img src="img/brinde-moldura.jpg" loading="lazy" alt=""><div><strong>Meu Rosto na Moldura</strong><p>A criança vira personagem de 5 pinturas famosas e ainda ganha um certificado</p><del>R$ 37</del> <span class="gratis">Já vem junto</span></div></li>
+          <li><img src="img/familia-1.jpg" loading="lazy" alt=""><div><strong>Ateliê a Dois</strong><p>Versões para adultos dos mesmos quadros, para você pintar também</p><del>R$ 37</del> <span class="gratis">Já vem junto</span></div></li>
+          <li><img src="img/brinde-album.jpg" loading="lazy" alt=""><div><strong>Álbum dos 120 Quadros</strong><p>Junte todas as pinturas num livro só dele, com o nome na capa</p><del>R$ 27</del> <span class="gratis">Já vem junto</span></div></li>
+          <li><img src="img/brinde-caderneta.jpg" loading="lazy" alt=""><div><strong>Caderneta de Carimbos</strong><p>Terminou um quadro, ganhou um carimbo. Dá vontade de encher</p><del>R$ 27</del> <span class="gratis">Já vem junto</span></div></li>
+        </ul>
+        <p>Os quatro extras somam <del>R$ 128</del>. Na Galeria Completa, você não paga nada por eles.</p>
+      </div>
+      <p class="valor"><small>De <del>R$ 97</del> por</small>R$ 67<small>Você paga uma vez só</small></p>
+      <a class="acao" id="comprar-completa" href="https://pay.cakto.com.br/38dbhcc">Quero a Galeria Completa 👉</a>
+      <p class="nota">🛡️ 7 dias para pedir reembolso · Imprima sem limite</p>
+      <p class="nota">📩 É um arquivo em PDF: ele chega por e-mail e a impressão é por sua conta. Não enviamos nada físico.</p>
+    </article>
+  </section>
+
+
+  <section class="bloco">
+    <h2>Menos celular na mão, mais <mark>lápis de cor</mark></h2>
+    <div class="fileira">
+      <figure class="cena"><img src="img/familia-1.jpg" loading="lazy" alt="Pai e filha pintando A Noite Estrelada"><figcaption><strong>À noite, com o pai</strong>Louça lavada, lápis na mesa. Um quadro por noite e mil perguntas sobre o pintor.</figcaption></figure>
+      <figure class="cena"><img src="img/familia-2.jpg" loading="lazy" alt="Avó e netos pintando A Grande Onda"><figcaption><strong>Na casa da vó</strong>As folhas já esperam impressas, e é ela quem conta a história de cada quadro.</figcaption></figure>
+      <figure class="cena"><img src="img/familia-3.jpg" loading="lazy" alt="Professora mostrando a Mona Lisa pintada para os alunos"><figcaption><strong>Com a turma toda</strong>A professora imprime uma vez para cada aluno, e a aula de arte está pronta.</figcaption></figure>
+      <figure class="cena"><img src="img/familia-4.jpg" loading="lazy" alt="Irmãos pintando na mesma mesa"><figcaption><strong>Entre irmãos</strong>Idades diferentes, uma folha para cada um e ninguém disputa o livro de colorir.</figcaption></figure>
+      <figure class="cena"><img src="img/familia-5.jpg" loading="lazy" alt="Menino pintando a Mona Lisa num dia de chuva"><figcaption><strong>Quando chove</strong>O passeio foi cancelado? Manta, lápis de cor e um quadro novo salvam a tarde.</figcaption></figure>
+    </div>
+    <p class="nota">Fotos meramente ilustrativas</p>
+    <a class="acao" href="#pacotes">Quero os 120 quadros + 7 bônus 👉</a>
+  </section>
+
+  <section class="bloco bloco--lilas duvidas">
+    <h2>Ficou com dúvida?</h2>
+    <div>
+      <details><summary>De que jeito o material chega?</summary><p>Por e-mail. Assim que o pagamento é aprovado, você recebe o link do PDF e pode imprimir onde preferir. Não existe entrega física.</p></details>
+      <details><summary>Dá para repetir uma página?</summary><p>Dá, sem limite. Se amassou, se a cor saiu errada ou se apareceu um primo querendo pintar, é só imprimir outra.</p></details>
+      <details><summary>Serve para a idade do meu filho?</summary><p>O material foi pensado para a faixa de 4 a 10 anos. Os mais novos só precisam achar a letra e pegar o lápis da mesma cor, e os mais velhos já aproveitam os textos por conta própria.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. É uma cobrança só, e os arquivos ficam com você.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta e recebe o valor integral. O pagamento, por Pix ou cartão, passa por uma plataforma protegida.</p></details>
+      <details><summary>Sou professora. Posso levar para a escola?</summary><p>Pode, e imprimir para todos os seus alunos. O que não é permitido é repassar ou vender o arquivo.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><strong>Galeria Mirim</strong> · Grandes quadros para mãos pequenas.</p>
+  <p>Este é um produto digital em PDF. O acesso chega por e-mail após a aprovação do pagamento, e os arquivos abrem no computador, no tablet e no celular. Não há entrega física.</p>
+  <p>As pinturas reproduzidas estão em domínio público no Brasil, com imagens de acervos abertos de museus e da Wikimedia Commons. As fotos com pessoas são ilustrativas.</p>
+  <p>Site independente, sem vínculo com o Facebook ou a Meta Platforms, Inc., dona da marca FACEBOOK.</p>
+</footer>
+
+<aside class="compra guardada" id="compra" aria-label="Comprar">
+  <p>A partir de<strong>R$ 37,00</strong>acaba em <time data-prazo>--:--:--</time></p>
+  <a class="acao" href="#pacotes">GARANTIR MINHAS OBRAS</a>
+</aside>
+<button class="descer" id="descer" type="button" hidden>👇 Desça para ver a Galeria Completa</button>
+
+<dialog class="lupa" id="lupa" aria-label="Página ampliada">
+  <div><img alt=""></div>
+  <p></p>
+  <form method="dialog"><button class="acao">Fechar</button></form>
+</dialog>
+
+<dialog class="sorteio" id="sorteio" aria-label="Roleta de desconto">
+  <form method="dialog"><button class="sair" aria-label="Fechar">✕</button></form>
+  <div id="antes-do-giro">
+    <span class="selo">🎁 Você tem um giro</span>
+    <h3>Espere! Tente a sorte na roleta</h3>
+    <p>Antes de fechar o Básico, gire <strong>uma vez, de graça</strong>, e veja se sai um desconto na <strong>Galeria Completa</strong>.</p>
+    <div class="roda">
+      <div class="disco" id="disco">
+        <span style="--i:0"><b>GALERIA<br>R$ 47</b></span><span style="--i:1"><b>5% A<br>MENOS</b></span><span style="--i:2"><b>UM<br>MIMO</b></span><span style="--i:3"><b>FOI POR<br>UM TRIZ</b></span><span style="--i:4"><b>10% A<br>MENOS</b></span><span style="--i:5"><b>MAIS<br>UMA VEZ</b></span>
+      </div>
+      <i class="eixo"></i>
+    </div>
+    <button type="button" class="acao" id="girar">🎨 Quero girar</button>
+  </div>
+  <div id="depois-do-giro" hidden>
+    <span class="selo">🎉 Boa! Saiu o melhor desconto</span>
+    <h3>Galeria Completa por R$ 47</h3>
+    <p>Com mais <strong>R$ 10</strong> sobre o valor do Básico, os <strong>7 bônus</strong> vão junto.</p>
+    <p class="valor"><small>De <del>R$ 67</del> por</small>R$ 47</p>
+    <a class="acao" href="https://pay.cakto.com.br/mrxd495">Aproveitar por R$ 47 🎁</a>
+    <a class="recusa" href="https://pay.cakto.com.br/38tnkem_1545067">Prefiro continuar com o Básico de R$ 37</a>
+  </div>
+</dialog>
+
+<script>
+const um = (seletor, base = document) => base.querySelector(seletor);
+const todos = (seletor, base = document) => [...base.querySelectorAll(seletor)];
+const parametros = new URLSearchParams(location.search);
+const guarda = {
+  ler(onde, chave) { try { return window[onde].getItem(chave); } catch { return null; } },
+  gravar(onde, chave, valor) { try { window[onde].setItem(chave, valor); } catch { /* sem armazenamento */ } },
+};
+
+/* Contagem até a meia-noite de Brasília (UTC-3) */
+{
+  const DIA = 86_400_000, FUSO = 3 * 3_600_000;
+  const mostrar = () => {
+    const falta = DIA - ((Date.now() - FUSO) % DIA);
+    const texto = new Date(falta).toISOString().slice(11, 19);
+    for (const relogio of todos('[data-prazo]')) relogio.textContent = texto;
+  };
+  mostrar();
+  setInterval(mostrar, 1000);
+}
+
+/* Origem da visita segue junto para o checkout */
+{
+  const CAMPOS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src'];
+  let origem = {};
+  try { origem = JSON.parse(guarda.ler('localStorage', 'gm_utm')) || {}; } catch { /* valor inválido */ }
+  for (const campo of CAMPOS) if (parametros.get(campo)) origem[campo] = parametros.get(campo);
+  guarda.gravar('localStorage', 'gm_utm', JSON.stringify(origem));
+
+  const visita = guarda.ler('sessionStorage', 'gm_sid') || Array.from(crypto.getRandomValues(new Uint8Array(16)), n => (n % 36).toString(36)).join('');
+  guarda.gravar('sessionStorage', 'gm_sid', visita);
+
+  for (const link of todos('a[href^="https://pay.cakto.com.br/"]')) {
+    const destino = new URL(link.href);
+    for (const campo of CAMPOS) if (origem[campo]) destino.searchParams.set(campo, origem[campo]);
+    destino.searchParams.set('sck', visita);
+    link.href = destino;
+  }
+}
+
+/* ViewContent: 8 segundos na página ou uma tela e meia de rolagem */
+{
+  let enviado = false;
+  const enviar = () => {
+    if (enviado) return;
+    enviado = true;
+    fbq('track', 'ViewContent', { content_name: 'Galeria Mirim', value: 67, currency: 'BRL' });
+  };
+  setTimeout(enviar, 8000);
+  addEventListener('scroll', () => { if (scrollY > innerHeight * 1.5) enviar(); }, { passive: true });
+}
+
+/* Quadro que se pinta ao arrastar */
+{
+  const tela = um('#tela'), controle = um('input', tela);
+  const pintar = () => tela.style.setProperty('--corte', controle.value + '%');
+  controle.addEventListener('input', pintar);
+  const botoes = todos('[data-obra]');
+  for (const botao of botoes) botao.addEventListener('click', () => {
+    const nome = um('img', botao).alt;
+    for (const [classe, versao, estado] of [['.linhas', 'desenho', 'para colorir'], ['.pronta', 'colorida', 'pintada']]) {
+      const imagem = um(classe, tela);
+      imagem.src = `img/obra-${botao.dataset.obra}-${versao}.${botao.dataset.tipo || "webp"}`;
+      imagem.alt = `${nome} ${estado}`;
+    }
+    um('#nome-obra').textContent = nome;
+    um('#autor-obra').textContent = botao.dataset.autor;
+    for (const outro of botoes) outro.setAttribute('aria-pressed', outro === botao);
+    controle.value = 50;
+    pintar();
+  });
+}
+
+/* Páginas ampliadas */
+{
+  const lupa = um('#lupa'), imagem = um('img', lupa);
+  um('#fileira-folhas').addEventListener('click', evento => {
+    const folha = evento.target.closest('[data-ampliar]');
+    if (!folha) return;
+    imagem.src = folha.dataset.ampliar;
+    imagem.alt = um('span', folha).textContent;
+    um('p', lupa).textContent = `${imagem.alt} · deslize para ver a página inteira`;
+    lupa.showModal();
+  });
+  lupa.addEventListener('click', evento => { if (evento.target === lupa) lupa.close(); });
+}
+
+/* Barra de compra e aviso para descer */
+{
+  const barra = um('#compra'), aviso = um('#descer');
+  const pacotes = um('#pacotes'), comprar = um('#comprar-completa'), acaoTopo = um('#acao-topo');
+  const naTela = new Set();
+  let jaViuBotao = false;
+  const decidir = () => {
+    if (naTela.has(comprar)) jaViuBotao = true;
+    const passouDoTopo = acaoTopo.getBoundingClientRect().bottom < 0;
+    barra.classList.toggle('guardada', !passouDoTopo || naTela.size > 0);
+    const abaixo = comprar.getBoundingClientRect().top > innerHeight;
+    aviso.hidden = jaViuBotao || !abaixo || pacotes.getBoundingClientRect().top > innerHeight * .6;
+  };
+  const vigia = new IntersectionObserver(entradas => {
+    for (const { target, isIntersecting } of entradas) naTela[isIntersecting ? 'add' : 'delete'](target);
+    decidir();
+  });
+  for (const alvo of [pacotes, comprar, ...todos('main .acao')]) vigia.observe(alvo);
+  addEventListener('scroll', decidir, { passive: true });
+  aviso.addEventListener('click', () => scrollBy({ top: innerHeight * .7, behavior: 'smooth' }));
+}
+
+/* Roleta: um giro, que para sempre na Galeria por R$ 47 */
+{
+  const janela = um('#sorteio'), disco = um('#disco'), girar = um('#girar');
+  const VOLTAS = 6, CENTRO_DO_PREMIO = 30;
+  um('#abrir-sorteio').addEventListener('click', () => {
+    janela.showModal();
+    fbq('trackCustom', 'AbriuRoleta');
+  });
+  janela.addEventListener('click', evento => { if (evento.target === janela) janela.close(); });
+  girar.addEventListener('click', () => {
+    girar.disabled = true;
+    disco.style.rotate = `${VOLTAS * 360 - CENTRO_DO_PREMIO}deg`;
+    setTimeout(() => {
+      um('#antes-do-giro').hidden = true;
+      um('#depois-do-giro').hidden = false;
+      fbq('trackCustom', 'GanhouRoleta');
+    }, 4600);
+  }, { once: true });
+}
+
+/* Dificulta salvar as imagens */
+for (const tipo of ['contextmenu', 'dragstart']) document.addEventListener(tipo, evento => { if (evento.target.closest('img, .tela, .folha')) evento.preventDefault(); });
+</script>
+</body>
+</html>
